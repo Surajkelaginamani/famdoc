@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --base-font-size: 16px;
+}
+
+@media (min-width: 640px) {
+  :root {
+    --base-font-size: 18px;
+  }
+}
+
+html {
+  font-size: var(--base-font-size);
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+}
+
+html.large-text {
+  --base-font-size: 19px;
+}
+
+@media (min-width: 640px) {
+  html.large-text {
+    --base-font-size: 21px;
+  }
+}
+
+body {
+  font-family: 'Noto Sans', 'Noto Sans Kannada', system-ui, sans-serif;
+  background-color: #FBF8F1;
+  color: #1A1F36;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.font-display {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+/* Subtle traditional decorative border pattern for the login card */
+.kelaginamani-border-pattern {
+  background-image:
+    radial-gradient(circle at 12px 12px, rgba(200, 162, 74, 0.25) 2px, transparent 0),
+    radial-gradient(circle at 28px 28px, rgba(31, 42, 92, 0.08) 1.5px, transparent 0);
+  background-size: 36px 36px;
+}
+
+@layer utilities {
+  .touch-target {
+    min-height: 56px;
+    min-width: 56px;
+  }
+
+  .pb-safe {
+    padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* Smooth subtle animations */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeSlideUp 0.28s ease-out both;
+}
