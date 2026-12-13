@@ -3,7 +3,8 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "build": "npm --prefix server install && npm --prefix client install && npm --prefix client run build",
+    "build": "npm --prefix server install --omit=dev && npm --prefix client install --include=dev && npm --prefix client run build",
+    "postinstall": "node -e \"if(process.env.RENDER==='true'){require('child_process').execSync('npm run build',{stdio:'inherit'})}\"",
     "start": "npm --prefix server start",
     "seed": "npm --prefix server run seed",
     "test": "npm --prefix server test"

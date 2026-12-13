@@ -56,7 +56,7 @@ export function createApp() {
     res.status(404).json({ error: 'API route not found.' });
   });
 
-  if (env.isProd && process.env.SERVE_CLIENT !== 'false' && fs.existsSync(path.join(clientDistDir, 'index.html'))) {
+  if (process.env.SERVE_CLIENT !== 'false' && fs.existsSync(path.join(clientDistDir, 'index.html'))) {
     app.use(express.static(clientDistDir));
     app.get('*', (_req, res) => {
       res.sendFile(path.join(clientDistDir, 'index.html'));
